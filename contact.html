@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="تواصل ويانه — عون تسمعلك." />
+    <title>تواصل ويانه | عون</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261118-4" />
+    <script defer src="./app.js?v=20261118-2"></script>
+  </head>
+  <body data-page="contact">
+    <a class="skip" href="#main">تجاوز إلى المحتوى</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html"
+        ><span class="brand-mark">ع</span
+        ><span>عَون<small>مشوارك ويانه</small></span></a
+      ><button class="menu-toggle" aria-expanded="false">
+        القائمة <i></i>
+      </button>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="./about.html">عن عون</a
+        ><a aria-current="page" href="./contact.html">تواصل ويانه</a
+        ><a href="./feedback.html">الشكاوى والمقترحات</a
+        ><a href="./apps.html">تطبيقاتنا</a>
+      </nav>
+      <a class="header-cta" href="./apps.html">نزّل التطبيق <span>↗</span></a>
+    </header>
+    <main id="main">
+      <section class="subpage-heading">
+        <div>
+          <p class="eyebrow"><span></span> إحنا نسمعلك</p>
+          <h1>خلّينا <em>نحچي.</em></h1>
+          <p>عندك سؤال، استفسار، أو فكرة؟ اكتب إلنا ونرجعلك بأقرب وقت.</p>
+        </div>
+        <span class="heading-number">01<br /><small>تواصل</small></span>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>مشوارك ويانه</span><i>✳</i><span>خيرك يوصل لغيرك</span><i>✳</i><span>من أهلنا، لأهلنا</span><i>✳</i><span>عون لكل العراق</span><i>✳</i>
+          <span>مشوارك ويانه</span><i>✳</i><span>خيرك يوصل لغيرك</span><i>✳</i><span>من أهلنا، لأهلنا</span><i>✳</i><span>عون لكل العراق</span><i>✳</i>
+        </div>
+      </div>
+      <section class="contact-layout">
+        <div class="contact-aside reveal">
+          <h2>الكلام الطيب<br />يبدي <em>بالتواصل.</em></h2>
+          <p>
+            ما عدنا رقم رسمي أو حسابات معلنة حالياً. نحب نخلي قنوات التواصل
+            واضحة وما نوهمك ببيانات غير مؤكدة.
+          </p>
+          <div class="contact-detail">
+            <span class="detail-mark">✳</span>
+            <div>
+              <small>استفسار عام</small><strong>استخدم النموذج ويانه</strong>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <span class="detail-mark">↗</span>
+            <div>
+              <small>ملاحظات وشكاوى</small
+              ><a href="./feedback.html">روح لصفحة الملاحظات</a>
+            </div>
+          </div>
+          <div class="contact-metrics" aria-label="مزايا التواصل">
+            <div>
+              <strong>1–2</strong>
+              <span>أيام للاستجابة</span>
+            </div>
+            <div>
+              <strong>بصراحة</strong>
+              <span>نحب الوضوح</span>
+            </div>
+          </div>
+        </div>
+        <form class="form-card reveal" data-form="contact" style="transition-delay:.12s">
+          <p class="form-label">اكتب إلنا مباشرة</p>
+          <label
+            >اسمك<input
+              required
+              name="name"
+              autocomplete="name"
+              placeholder="شلون نناديك؟" /></label
+          ><label
+            >بريدك الإلكتروني <span class="optional">اختياري</span
+            ><input
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="name@example.com" /></label
+          ><label
+            >شنو تحب تحچيلنا؟<textarea
+              required
+              name="message"
+              rows="5"
+              placeholder="اكتب رسالتك هنا..."
+            ></textarea></label
+          ><button class="button button-dark" type="submit">
+            إرسال الرسالة <span>↗</span>
+          </button>
+          <p class="form-privacy">
+            هذه الصفحة غير متصلة بخادم بعد، لذلك لن تُرسل الرسالة.
+          </p>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-tagline">مشوارك ويانه، وخيرك يوصل لغيرك.</p>
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="./index.html"
+          ><span class="brand-mark">ع</span
+          ><span>عَون<small>مشوارك ويانه</small></span></a
+        >
+        <nav class="footer-nav" aria-label="روابط الفوتر">
+          <a href="./about.html">عن عون</a><a href="./contact.html">تواصل</a
+          ><a href="./feedback.html">ملاحظاتك</a
+          ><a href="./apps.html">تطبيقاتنا</a>
+        </nav>
+        <div class="footer-meta">
+          <span>© عون ٢٠٢٦ · العراق</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

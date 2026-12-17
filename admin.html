@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="لوحة إدارة موقع عون." />
+    <title>لوحة الإدارة | عون</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261118-4" />
+    <script defer src="./app.js?v=20261118-2"></script>
+  </head>
+  <body data-page="admin">
+    <header class="site-header">
+      <a class="brand" href="./index.html"
+        ><span class="brand-mark">ع</span
+        ><span>عَون<small>إدارة الموقع</small></span></a
+      ><a class="header-cta" href="./index.html">زيارة الموقع <span>↗</span></a>
+    </header>
+    <main id="main" class="admin-main">
+      <section class="admin-intro">
+        <p class="eyebrow"><span></span> مساحة التحكم</p>
+        <h1>لوحة <em>عون.</em></h1>
+        <p>كل تفاصيل موقعك، مرتبة بمكان واحد.</p>
+      </section>
+      <p id="admin-session-status" class="admin-session-status" role="status" hidden></p>
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-layout">
+          <aside class="dashboard-sidebar" aria-label="أقسام لوحة الإدارة">
+            <div class="sidebar-heading">
+              <span class="sidebar-logo">ع</span>
+              <span><strong>عون</strong><small>لوحة الإدارة (فادي)</small></span>
+            </div>
+            <nav class="dashboard-nav" aria-label="أقسام الموقع">
+              <button type="button" class="dashboard-nav-item" data-admin-tab="overview"><span>⌂</span>نظرة عامة</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="home"><span>⌂</span>الرئيسية والهوية</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="about"><span>01</span>عن عون</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="contact"><span>↗</span>التواصل والحسابات</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="apps"><span>▣</span>التطبيقات والصفحات</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="theme"><span>◐</span>ألوان الموقع</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="history"><span>↶</span>النسخ السابقة</button>
+              <button type="button" class="dashboard-nav-item" data-admin-tab="audit"><span>≡</span>سجل النشاط</button>
+            </nav>
+            <button class="sidebar-logout" id="logout" type="button"><span>↪</span>تسجيل خروج</button>
+          </aside>
+          <div class="dashboard-content">
+        <div class="dashboard-head">
+          <div>
+            <span class="admin-step">مساحة عون (فادي)</span>
+            <h2 id="dashboard-title">الرئيسية والهوية</h2>
+            <p class="dashboard-caption">احفظ مسودة، عاينها، ثم انشرها عندما تكون جاهزة.</p>
+          </div>
+        </div>
+        <div class="dashboard-toolbar" id="draft-toolbar">
+          <p id="draft-status" role="status" aria-live="polite">جارٍ تحميل المسودة…</p>
+          <div class="dashboard-toolbar-actions">
+            <button type="button" class="button button-outline" id="save-draft">حفظ المسودة</button>
+            <label class="preview-page-label">معاينة
+              <select id="preview-page">
+                <option value="/index.html">الرئيسية</option>
+                <option value="/about.html">عن عون</option>
+                <option value="/apps.html">التطبيقات</option>
+                <option value="/contact.html">التواصل</option>
+                <option value="/feedback.html">الشكاوى والمقترحات</option>
+              </select>
+            </label>
+            <button type="button" class="button button-outline" id="preview-draft">فتح المعاينة</button>
+            <button type="button" class="button button-dark" id="publish-draft">نشر التغييرات</button>
+            <button type="button" id="reset-settings" class="text-button">استعادة الإعدادات الأصلية كمسودة</button>
+          </div>
+        </div>
+        <section id="overview-panel" class="dashboard-overview">
+          <div class="overview-stats" id="overview-stats"></div>
+          <div class="overview-panels">
+            <section class="overview-card">
+              <div class="overview-card-heading">
+                <div><span class="admin-step">التطبيقات</span><h3>حالة روابط التنزيل</h3></div>
+                <button type="button" class="text-button" data-overview-tab="apps">إدارة التطبيقات</button>
+              </div>
+              <div id="overview-platforms" class="overview-platforms"></div>
+            </section>
+            <section class="overview-card">
+              <div class="overview-card-heading">
+                <div><span class="admin-step">آخر تحديث</span><h3>النشر والنشاط</h3></div>
+                <button type="button" class="text-button" data-overview-tab="history">النسخ السابقة</button>
+              </div>
+              <p id="overview-last-publish" class="overview-note">لا يوجد نشر سابق.</p>
+              <div id="overview-recent-activity" class="overview-recent-activity"></div>
+            </section>
+          </div>
+          <div class="overview-quick-links">
+            <button type="button" data-overview-tab="home">تعديل الرئيسية</button>
+            <button type="button" data-overview-tab="contact">تعديل التواصل</button>
+            <button type="button" data-overview-tab="theme">تعديل الألوان</button>
+          </div>
+        </section>
+        <form id="settings-form" class="settings-form">
+          <details id="admin-card-home" class="admin-settings-card">
+            <summary><span class="card-icon">ع</span><span><strong>الرئيسية والهوية</strong><small>العلامة، النصوص، الخطوات والأثر</small></span><i>⌄</i></summary>
+            <div class="admin-card-fields">
+              <div class="field-pair">
+                <label>اسم العلامة<input name="brandName" required /></label>
+                <label>العبارة التعريفية<input name="tagline" required /></label>
+              </div>
+              <label>العنوان الرئيسي<textarea name="headline" rows="2" required></textarea></label>
+              <label>وصف الرئيسية<textarea name="description" rows="3" required></textarea></label>
+              <div class="field-pair">
+                <label>نص الزر الرئيسي<input name="primaryLabel" required /></label>
+                <label>نسبة الأرباح الخيرية (%)<input name="charity" type="number" min="0" max="100" required /></label>
+              </div>
+              <label>عنوان قسم «ليش عون؟»<input name="homeIntroHeading" required /></label>
+              <label>نص قسم «ليش عون؟»<textarea name="homeIntroText" rows="3" required></textarea></label>
+              <label>عنوان قسم الأثر<textarea name="homeImpactHeading" rows="2" required></textarea></label>
+              <label>نص قسم الأثر<textarea name="homeImpactText" rows="3" required></textarea></label>
+              <label>عنوان قسم الخطوات<input name="homeStepsHeading" required /></label>
+              <label>مقدمة الخطوات<textarea name="homeStepsIntro" rows="2" required></textarea></label>
+              <div class="field-pair">
+                <label>الخطوة الأولى<input name="stepOneTitle" required /></label>
+                <label>الخطوة الثانية<input name="stepTwoTitle" required /></label>
+              </div>
+              <div class="field-pair">
+                <label>تفاصيل الخطوة الأولى<textarea name="stepOneDescription" rows="2" required></textarea></label>
+                <label>تفاصيل الخطوة الثانية<textarea name="stepTwoDescription" rows="2" required></textarea></label>
+              </div>
+              <div class="field-pair">
+                <label>الخطوة الثالثة<input name="stepThreeTitle" required /></label>
+                <label>تفاصيل الخطوة الثالثة<textarea name="stepThreeDescription" rows="2" required></textarea></label>
+              </div>
+              <label>عنوان الدعوة الرئيسية<input name="homeCtaHeading" required /></label>
+              <label>نص الدعوة الرئيسية<textarea name="homeCtaText" rows="2" required></textarea></label>
+            </div>
+          </details>
+
+          <details id="admin-card-about" class="admin-settings-card" hidden>
+            <summary><span class="card-icon">01</span><span><strong>عن عون</strong><small>الحكاية، المبادئ والأثر</small></span><i>⌄</i></summary>
+            <div class="admin-card-fields">
+              <label>عنوان صفحة عن عون<input name="aboutHeading" required /></label>
+              <label>مقدمة الحكاية<textarea name="aboutIntro" rows="2" required></textarea></label>
+              <label>الحكاية — الفقرة الأولى<textarea name="aboutStory1" rows="3" required></textarea></label>
+              <label>الحكاية — الفقرة الثانية<textarea name="aboutStory2" rows="3" required></textarea></label>
+              <div class="field-pair">
+                <label>مبدأنا الأول<input name="aboutPrincipleOneTitle" required /></label>
+                <label>تفاصيله<textarea name="aboutPrincipleOneText" rows="2" required></textarea></label>
+              </div>
+              <div class="field-pair">
+                <label>مبدأنا الثاني<input name="aboutPrincipleTwoTitle" required /></label>
+                <label>تفاصيله<textarea name="aboutPrincipleTwoText" rows="2" required></textarea></label>
+              </div>
+              <div class="field-pair">
+                <label>مبدأنا الثالث<input name="aboutPrincipleThreeTitle" required /></label>
+                <label>تفاصيله<textarea name="aboutPrincipleThreeText" rows="2" required></textarea></label>
+              </div>
+              <label>عنوان قسم الأثر<input name="aboutImpactHeading" required /></label>
+              <label>تفاصيل الأثر<textarea name="aboutImpactText" rows="3" required></textarea></label>
+            </div>
+          </details>
+
+          <details id="admin-card-contact" class="admin-settings-card" hidden>
+            <summary><span class="card-icon">02</span><span><strong>التواصل والحسابات</strong><small>معلومات الاتصال وأيقونات Meta وX وTelegram</small></span><i>⌄</i></summary>
+            <div class="admin-card-fields">
+              <label>عنوان صفحة التواصل<input name="contactHeading" required /></label>
+              <label>مقدمة التواصل<textarea name="contactIntro" rows="2" required></textarea></label>
+              <label>عنوان معلومات التواصل<input name="contactAsideHeading" required /></label>
+              <label>وصف معلومات التواصل<textarea name="contactAsideText" rows="3" required></textarea></label>
+              <div class="field-pair">
+                <label>البريد الإلكتروني<input name="contactEmail" type="email" placeholder="hello@example.com" /></label>
+                <label>رقم الهاتف<input name="contactPhone" type="tel" placeholder="+964..." /></label>
+              </div>
+              <div class="field-pair">
+                <label>رابط Facebook<input name="facebookUrl" type="url" placeholder="https://facebook.com/..." /></label>
+                <label>رابط Instagram<input name="instagramUrl" type="url" placeholder="https://instagram.com/..." /></label>
+              </div>
+              <div class="field-pair">
+                <label>رابط X<input name="xUrl" type="url" placeholder="https://x.com/..." /></label>
+                <label>رابط Telegram<input name="telegramUrl" type="url" placeholder="https://t.me/..." /></label>
+              </div>
+            </div>
+          </details>
+
+          <details id="admin-card-apps" class="admin-settings-card" hidden>
+            <summary><span class="card-icon">03</span><span><strong>التطبيقات وباقي الصفحات</strong><small>روابط التحميل، الأيقونة والنصوص</small></span><i>⌄</i></summary>
+            <div class="admin-card-fields">
+              <div class="field-pair">
+                <label>رابط تطبيق الركّاب<input name="riderUrl" type="url" placeholder="https://..." /></label>
+                <label>رابط تطبيق السائقين<input name="driverUrl" type="url" placeholder="https://..." /></label>
+              </div>
+              <label>رابط أيقونة التطبيق / الموقع<input name="appIconUrl" type="url" placeholder="https://example.com/icon.png" /></label>
+              <p class="field-hint">يُستخدم هذا الرابط كأيقونة الموقع وفي معاينة المشاركة. اتركه فارغاً لاستخدام الأيقونة الحالية.</p>
+              <label>عنوان صفحة التطبيقات<input name="appsHeading" required /></label>
+              <label>وصف صفحة التطبيقات<textarea name="appsIntro" rows="2" required></textarea></label>
+              <div class="field-pair">
+                <label>وصف تطبيق الركّاب<textarea name="riderDescription" rows="2" required></textarea></label>
+                <label>وصف تطبيق السائقين<textarea name="driverDescription" rows="2" required></textarea></label>
+              </div>
+              <div class="additional-apps-admin">
+                <div class="additional-apps-admin-heading">
+                  <div>
+                    <h3>تطبيقات مستقلة</h3>
+                    <p class="field-hint">أضف برامج منفصلة عن خدمة المشاوير وارفع ملفاتها حتى تظهر روابط التنزيل للزوار.</p>
+                  </div>
+                  <button type="button" id="add-additional-app" class="text-button">+ إضافة تطبيق</button>
+                </div>
+                <p class="field-hint">الحد الأقصى لكل ملف ٢٥٠ ميغابايت. iOS يحتاج ملف IPA موقعاً بتوقيع صالح.</p>
+                <div id="additional-apps-editor" class="additional-apps-editor" aria-live="polite"></div>
+              </div>
+              <label>عنوان صفحة الشكاوى والمقترحات<input name="feedbackHeading" required /></label>
+              <label>مقدمة صفحة الشكاوى والمقترحات<textarea name="feedbackIntro" rows="2" required></textarea></label>
+              <label>نص تذييل الموقع<input name="footerCopy" required /></label>
+            </div>
+          </details>
+
+          <details id="admin-card-theme" class="admin-settings-card" hidden>
+            <summary><span class="card-icon">04</span><span><strong>ألوان الموقع</strong><small>تخصيص ألوان الهوية</small></span><i>⌄</i></summary>
+            <div class="admin-card-fields field-pair color-fields">
+              <label>الأخضر الأساسي<input name="themeOlive" type="color" /></label>
+              <label>اللون الفاتح<input name="themeLime" type="color" /></label>
+              <label>لون الخلفية<input name="themePaper" type="color" /></label>
+            </div>
+          </details>
+        </form>
+        <section class="revision-admin" id="history-panel" hidden>
+          <div class="feedback-admin-head">
+            <div>
+              <span class="admin-step">سجل الإصدارات</span>
+              <h2>النسخ المنشورة السابقة</h2>
+              <p class="dashboard-caption">استعد نسخة كمسودة، ثم عاينها وانشرها عند الحاجة.</p>
+            </div>
+            <button type="button" class="text-button" id="refresh-history">تحديث النسخ</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+        <section class="audit-admin" id="audit-panel" hidden>
+          <div class="feedback-admin-head">
+            <div>
+              <span class="admin-step">سجل النشاط</span>
+              <h2>آخر عمليات الإدارة</h2>
+            </div>
+            <button type="button" class="text-button" id="refresh-audit">تحديث السجل</button>
+          </div>
+          <div id="audit-list" class="audit-list"></div>
+        </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-tagline">إدارة الموقع · عون</p>
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="./index.html"
+          ><span class="brand-mark">ع</span
+          ><span>عَون<small>مشوارك ويانه</small></span></a
+        >
+        <div class="footer-meta">
+          <span>© عون ٢٠٢٦ · العراق</span><span>لوحة الإدارة</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

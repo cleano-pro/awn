@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="تسجيل الدخول إلى إدارة موقع عون." />
+    <title>دخول المسؤول | عون</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261118-4" />
+    <script defer src="./app.js?v=20261118-2"></script>
+  </head>
+  <body data-page="admin-login">
+    <header class="site-header">
+      <a class="brand" href="./index.html"
+        ><span class="brand-mark">ع</span
+        ><span>عَون<small>إدارة الموقع</small></span></a
+      ><a class="header-cta" href="./index.html">زيارة الموقع <span>↗</span></a>
+    </header>
+    <main id="main" class="admin-main admin-login-main">
+      <section class="admin-intro">
+        <p class="eyebrow"><span></span> مساحة خاصة</p>
+        <h1>أهلاً <em>بيك.</em></h1>
+        <p>سجّل دخولك حتى تدير تفاصيل موقع عون.</p>
+      </section>
+      <section class="admin-login login-card">
+        <div class="login-card-art">
+          <span class="brand-mark">ع</span>
+          <strong>عون</strong>
+          <p>كل تفاصيل موقعك، بمكان واحد.</p>
+        </div>
+        <form id="login-form">
+          <span class="admin-step">دخول المسؤول (فادي)</span>
+          <h2>تسجيل الدخول</h2>
+          <label>اسم المستخدم<input name="username" required autocomplete="username" /></label>
+          <label>كلمة المرور<input name="password" type="password" required autocomplete="current-password" /></label>
+          <div class="captcha-field">
+            <label for="captcha-answer">رمز التحقق</label>
+            <div class="captcha-controls">
+              <img id="captcha-image" alt="رمز التحقق" width="168" height="64" />
+              <button type="button" id="captcha-refresh" class="captcha-refresh" aria-label="تحديث رمز التحقق" title="تحديث رمز التحقق">↻</button>
+            </div>
+            <input id="captcha-answer" name="captcha" required autocomplete="off" placeholder="اكتب الرمز" />
+            <input type="hidden" id="captcha-id" name="captchaId" />
+          </div>
+          <button class="button button-dark" type="submit">دخول للوحة <span>↗</span></button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="./index.html"
+        ><span class="brand-mark">ع</span
+        ><span>عَون<small>مشوارك ويانه</small></span></a
+      >
+      <p>إدارة الموقع · عون</p>
+      <span class="footer-copy">© عون ٢٠٢٦ · العراق</span>
+    </footer>
+  </body>
+</html>

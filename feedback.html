@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="شكاوى ومقترحات — رأيك يخلّي عون أحسن." />
+    <title>الشكاوى والمقترحات | عون</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261118-4" />
+    <script defer src="./app.js?v=20261118-2"></script>
+  </head>
+  <body data-page="feedback">
+    <a class="skip" href="#main">تجاوز إلى المحتوى</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html"
+        ><span class="brand-mark">ع</span
+        ><span>عَون<small>مشوارك ويانه</small></span></a
+      ><button class="menu-toggle" aria-expanded="false">
+        القائمة <i></i>
+      </button>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="./about.html">عن عون</a><a href="./contact.html">تواصل ويانه</a
+        ><a aria-current="page" href="./feedback.html">الشكاوى والمقترحات</a
+        ><a href="./apps.html">تطبيقاتنا</a>
+      </nav>
+      <a class="header-cta" href="./apps.html">نزّل التطبيق <span>↗</span></a>
+    </header>
+    <main id="main">
+      <section class="subpage-heading">
+        <div>
+          <p class="eyebrow"><span></span> رأيك يفرق</p>
+          <h1>نسمعلك،<br /><em>ونتحسّن.</em></h1>
+          <p>
+            إذا صار شي ما عجبك، أو عندك اقتراح يخلي عون أحسن، احچيلنا بصراحة.
+          </p>
+        </div>
+        <span class="heading-number">02<br /><small>ملاحظات</small></span>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>مشوارك ويانه</span><i>✳</i><span>خيرك يوصل لغيرك</span><i>✳</i><span>من أهلنا، لأهلنا</span><i>✳</i><span>عون لكل العراق</span><i>✳</i>
+          <span>مشوارك ويانه</span><i>✳</i><span>خيرك يوصل لغيرك</span><i>✳</i><span>من أهلنا، لأهلنا</span><i>✳</i><span>عون لكل العراق</span><i>✳</i>
+        </div>
+      </div>
+      <section class="contact-layout feedback-layout">
+        <aside class="feedback-aside reveal">
+          <div class="feedback-quote">
+            «كل ملاحظة فرصة<br />نسوي بيها <em>شي أحسن.</em>»
+          </div>
+          <ul class="feedback-points" aria-label="فوائد الملاحظات">
+            <li>نسمع لك بوضوح</li>
+            <li>نحسن التجربة بشكل عملي</li>
+            <li>رأيك يترك أثر</li>
+          </ul>
+          <p>صفحة الملاحظات غير متصلة بخادم بعد، لذلك لن تُرسل الملاحظة.</p>
+          <div class="feedback-aside-bottom">
+            <span>رسالتك خاصة</span><span>·</span
+            ><span>شاركنا رأيك براحتك</span>
+          </div>
+        </aside>
+        <form class="form-card reveal" data-form="feedback" style="transition-delay:.12s">
+          <p class="form-label">نموذج الملاحظات</p>
+          <label
+            >نوع الملاحظة<select name="type" required>
+              <option value="">اختار نوع الملاحظة</option>
+              <option>شكوى</option>
+              <option>اقتراح</option>
+              <option>تجربة حلوة</option>
+              <option>شي ثاني</option>
+            </select></label
+          ><label
+            >اسمك <span class="optional">اختياري</span
+            ><input
+              name="name"
+              autocomplete="name"
+              placeholder="اسمك أو خليها بدون اسم" /></label
+          ><label
+            >تفاصيل الملاحظة<textarea
+              required
+              name="message"
+              rows="6"
+              placeholder="كل التفاصيل تساعدنا نفهم..."
+            ></textarea></label
+          ><button class="button button-dark" type="submit">
+            إرسال الملاحظة <span>↗</span>
+          </button>
+          <p class="form-privacy">
+            لن تُحفظ أو تُرسل الملاحظة حتى يتم ربط النموذج بخادم.
+          </p>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p class="footer-tagline">مشوارك ويانه، وخيرك يوصل لغيرك.</p>
+      <div class="footer-grid">
+        <a class="brand footer-brand" href="./index.html"
+          ><span class="brand-mark">ع</span
+          ><span>عَون<small>مشوارك ويانه</small></span></a
+        >
+        <nav class="footer-nav" aria-label="روابط الفوتر">
+          <a href="./about.html">عن عون</a><a href="./contact.html">تواصل</a
+          ><a href="./feedback.html">ملاحظاتك</a
+          ><a href="./apps.html">تطبيقاتنا</a>
+        </nav>
+        <div class="footer-meta">
+          <span>© عون ٢٠٢٦ · العراق</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
